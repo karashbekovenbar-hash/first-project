@@ -1,0 +1,927 @@
+div{
+    color: orange;
+}
+p {
+background: coral;
+font-style: italic;
+}
+Албетте.рестораны** үчүн заманбап, кооз жана responsive дизайн даярдап бердим.Негизги түстөрү — **оранжевый + ак**, градиенттер, анимациялар, меню карточкалары, поварлар, ресторандын сүрөттөрү, «О нас» жана «Контакты» бөлүмдөрү бар.text
+navat-restaurant/
+├── index.html
+├── style.css
+└── script.js
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: "Montserrat", sans-serif;
+color: #222;
+background: #fff;
+overflow-x: hidden;
+}
+
+:root {
+--orange: #ff6b00;
+--orange-light: #ff9d45;
+--dark-orange: #e65100;
+--white: #ffffff;
+--dark: #171717;
+--gray: #777;
+}
+
+.container {
+width: 90%;
+max-width: 1200px;
+margin: auto;
+}
+
+.section {
+padding: 100px 0;
+}
+
+.header {
+position: fixed;
+width: 100%;
+top: 0;
+left: 0;
+z-index: 1000;
+background: rgba(255, 255, 255, 0.92);
+backdrop-filter: blur(15px);
+
+border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+
+}
+
+.nav-container {
+height: 80px;
+display: flex;
+align-items: center;
+justify-content: space-between
+
+}
+
+.logo {
+text-decoration: none;
+font-size: 27px;
+font-weight: 800;
+color: var(--dark);
+letter-spacing: 2px;
+}
+
+.logo span {
+color: var(--orange);
+}
+
+.navbar {
+display: flex;
+gap: 28px;
+}
+
+.navbar a {
+position: relative;
+text-decoration: none;
+color: #333;
+font-size: 14px;
+font-weight: 600;
+
+transition: 0.3s;
+
+}
+
+.navbar a:hover {
+color: var(--orange);
+}
+
+.navbar a::after {
+content: "";
+position: absolute;
+width: 0;
+height: 2px;
+
+left: 0;
+bottom: -8px;
+
+background: var(--orange);
+
+transition: 0.3s;
+
+}
+
+.navbar a:hover::after {
+width: 100%;
+}
+
+.menu-btn {
+display: none;
+border: none;
+background: var(--orange);
+color: white;
+
+font-size: 23px;
+padding: 7px 12px;
+border-radius: 8px;
+
+cursor: pointer;
+
+}
+
+.hero {
+min-height: 100vh;
+
+display: flex;
+align-items: center;
+
+position: relative;
+
+background:
+    url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2000&q=90")
+    center/cover no-repeat;
+
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background:
+    linear-gradient(
+        120deg,
+        rgba(255, 107, 0, 0.9),
+        rgba(255, 107, 0, 0.35),
+        rgba(0, 0, 0, 0.65)
+    );
+
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+color: white;
+
+}
+
+.hero-text {
+max-width: 700px;
+animation: fadeUp 1s ease;
+
+}
+
+.small-title {
+font-size: 14px;
+font-weight: 700;
+letter-spacing: 5px;
+}
+
+.hero h1 {
+margin-top: 15px;
+font-size: clamp(55px, 8vw, 100px);
+line-height: 0.95;
+font-weight: 800;
+
+}
+
+.hero h1 span {
+background: linear-gradient(
+90deg,
+#fff,
+#ffe0c4,
+
+
+.btn {
+display: inline-block;
+padding: 15px 28px;
+
+border-radius: 50px;
+
+text-decoration: none;
+
+font-weight: 700;
+
+transition: 0.3s;
+
+}
+
+.primary-btn {
+color: white;
+background:
+    linear-gradient(
+        135deg,
+        var(--orange),
+        #ff9d45
+    );
+
+box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+
+}
+
+.primary-btn:hover {
+transform: translateY(-4px);
+box-shadow: 0 15px 35px rgba(255, 107, 0, 0.5);
+}
+
+.second-btn {
+color: white;
+border: 1px solid white;
+
+background: rgba(255, 255, 255, 0.1);
+
+backdrop-filter: blur(10px);
+
+}
+
+.second-btn:hover {
+background: white;
+color: var(--orange);
+}
+
+.section-title {
+text-align: center;
+margin-bottom: 60px;
+}
+
+.section-title span {
+color: var(--orange);
+font-size: 13px;
+font-weight: 800;
+
+letter-spacing: 4px;
+
+}
+
+.section-title h2 {
+margin-top: 10px;
+font-size: 42px;
+font-weight: 800;
+
+}
+
+.line {
+width: 70px;
+height: 4px;
+margin: 18px auto 0;
+
+border-radius: 20px;
+
+background:
+    linear-gradient(
+        90deg,
+        var(--orange),
+        #ffb36d
+    );
+
+}
+
+
+.about {
+background: white;
+}
+
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+
+gap: 70px;
+
+align-items: center;
+
+}
+
+.about-image {
+position: relative;
+}
+
+.about-image img {
+width: 100%;
+height: 500px;
+
+object-fit: cover;
+
+border-radius: 30px;
+
+box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.15);
+
+transition: 0.5s;
+
+}
+
+.about-image:hover img {
+transform: scale(1.02);
+}
+
+.about-content h3 {
+font-size: 35px;
+margin-bottom: 20px;
+}
+
+.about-content p {
+color: var(--gray);
+line-height: 1.9;
+
+margin-bottom: 15px;
+
+}
+
+.owner-box {
+display: flex;
+align-items: center;
+
+gap: 15px;
+
+margin-top: 30px;
+
+padding: 20px;
+
+border-radius: 18px;
+
+background:
+    linear-gradient(
+        135deg,
+        #fff4ea,
+        #fff
+    );
+
+border-left: 4px solid var(--orange);
+
+}
+
+.owner-icon {
+width: 55px;
+height: 55px;
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 50%;
+
+background: var(--orange);
+
+}
+
+.owner-box span {
+font-size: 12px;
+color: var(--gray);
+}
+
+.owner-box h4 {
+margin-top: 4px;
+}
+
+.menu-section {
+background:
+linear-gradient(
+180deg,
+#fff8f2,
+#ffffff
+);
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns:
+    repeat(3, 1fr);
+
+gap: 30px;
+
+}
+
+.menu-card {
+overflow: hidden;
+border-radius: 25px;
+
+background: white;
+
+box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.08);
+
+transition: 0.4s;
+
+border: 1px solid rgba(255, 107, 0, 0.08);
+
+}
+
+.menu-card:hover {
+transform: translateY(-12px);
+box-shadow:
+    0 25px 60px rgba(255, 107, 0, 0.2);
+
+}
+
+.menu-image {
+position: relative;
+height: 250px;
+overflow: hidden;
+}
+
+.menu-image img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+
+transition: 0.6s;
+
+}
+
+.menu-card:hover .menu-image img {
+transform: scale(1.1);
+}
+
+.price {
+position: absolute;
+top: 18px;
+right: 18px;
+
+padding: 9px 15px;
+
+border-radius: 50px;
+
+color: white;
+
+font-weight: 700;
+
+background:
+    linear-gradient(
+        135deg,
+        var(--orange),
+        #ff9c40
+    );
+
+}
+
+.menu-info {
+padding: 25px;
+}
+
+.menu-info h3 {
+font-size: 21px;
+margin-bottom: 10px;
+}
+
+.menu-info p {
+color: var(--gray);
+line-height: 1.7;
+
+font-size: 14px;
+
+}
+
+.menu-bottom {
+margin-top: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.menu-bottom span {
+color: var(--orange);
+font-weight: 700;
+}
+.menu-bottom button {
+width: 40px;
+height: 40px;
+border: none;
+border-radius: 50%;
+
+color: white;
+
+font-size: 24px;
+
+cursor: pointer;
+
+background: var(--orange);
+
+transition: 0.3s;
+
+}
+
+.menu-bottom button:hover {
+transform: rotate(90deg) scale(1.1);
+}
+
+.chefs {
+background: white;
+}
+
+.chef-grid {
+display: grid;
+grid-template-columns:
+    repeat(3, 1fr);
+
+gap: 30px
+
+}
+
+.chef-card {
+position: relative;
+overflow: hidden;
+
+border-radius: 25px;
+
+height: 450px;
+
+box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.1);
+
+}
+
+.chef-card img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+
+transition: 0.6s;
+
+}
+
+.chef-card:hover img {
+transform: scale(1.08);
+}
+
+.chef-info {
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+
+padding: 30px;
+
+color: white;
+
+background:
+    linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.9)
+    );
+
+}
+
+.chef-info span {
+color: #ff9d45;
+font-size: 11px;
+font-weight: 800;
+
+letter-spacing: 2px;
+
+}
+
+.chef-info h3 {
+margin: 8px 0;
+font-size: 24px;
+}
+
+.chef-info p {
+font-size: 13px;
+opacity: 0.85;
+}
+
+.gallery {
+background:
+linear-gradient(
+135deg,
+#fff8f2,
+#fff
+);
+}
+
+.gallery-grid {
+display: grid;
+grid-template-columns:
+    repeat(4, 1fr);
+
+gap: 18px;
+
+}
+
+.gallery-grid img {
+width: 100%;
+height: 300px;
+object-fit: cover;
+
+border-radius: 20px;
+
+transition: 0.4s;
+
+cursor: pointer;
+
+}
+
+.gallery-grid img:hover {
+transform: scale(1.04);
+box-shadow:
+    0 15px 40px rgba(255, 107, 0, 0.25);
+
+}
+
+
+.contact {
+background: white;
+}
+
+.contact-grid {
+display: grid;
+grid-template-columns:
+    repeat(3, 1fr);
+
+gap: 25px;
+
+}
+
+.contact-card {
+text-align: center;
+padding: 35px 20px;
+
+border-radius: 22px;
+
+background:
+    linear-gradient(
+        135deg,
+        #fff,
+        #fff4ea)
+
+.contact-card:hover {
+transform: translateY(-8px);
+border-color: var(--orange);
+
+box-shadow:
+    0 15px 40px rgba(255, 107, 0, 0.15);
+
+}
+
+.contact-icon {
+font-size: 35px;
+margin-bottom: 15px;
+
+}
+
+.contact-card h3 {
+margin-bottom: 10px;
+}
+
+.contact-card p,
+.contact-card a {
+color: var(--gray);
+
+text-decoration: none;
+
+}
+
+.contact-owner {
+margin-top: 50px;
+padding: 50px;
+
+text-align: center;
+
+border-radius: 30px;
+
+color: white;
+
+background:
+    linear-gradient(
+        120deg,
+        #ff6200,
+        #ff9d45,
+        #ff6200
+    );
+
+background-size: 200% 200%;
+
+animation: gradientMove 5s infinite linear;
+
+}
+
+.contact-owner span {
+opacity: 0.85;
+}
+
+.contact-owner h3 {
+margin: 10px 0 25px;
+font-size: 32px;
+
+}
+
+.contact-owner .btn {
+background: white;
+color: var(--orange);
+}
+
+footer {
+color: white;
+background: #171717;
+
+padding-top: 50px;
+
+}
+
+.footer-content {
+display: flex;
+
+justify-content: space-between;
+
+gap: 30px;
+
+}
+
+.footer-content .logo {
+color: white;
+}
+
+.footer-content p {
+color: #aaa;
+margin-top: 15px;
+}
+
+.socials {
+display: flex;
+gap: 20px;
+align-items: center;
+}
+
+.socials a {
+color: #ddd;
+text-decoration: none;
+
+transition: 0.3s;
+
+}
+
+.socials a:hover {
+color: var(--orange);
+}
+
+.copyright {
+text-align: center;
+color: #777;
+
+margin-top: 40px;
+
+padding: 20px;
+
+border-top: 1px solid #333;
+
+font-size: 13px;
+
+
+}
+
+/* =========================
+ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(40px);
+}
+
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+}
+
+@keyframes gradientMove {
+0% {
+background-position: 0% 50%;
+}
+50% {
+    background-position: 100% 50%;
+}
+
+100% {
+    background-position: 0% 50%;
+}
+
+}
+
+@media (max-width: 900px) {
+.navbar {
+    display: none;
+
+    position: absolute;
+
+    top: 80px;
+    left: 0;
+
+    width: 100%;
+
+    padding: 25px;
+
+    flex-direction: column;
+
+    background: white;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.1);
+}
+
+.navbar.active {
+    display: flex;
+}
+
+.menu-btn {
+    display: block;
+}
+
+.about-grid {
+    grid-template-columns: 1fr;
+}
+
+.menu-grid {
+    grid-template-columns:
+        repeat(2, 1fr);
+}
+
+.chef-grid {
+    grid-template-columns:
+        repeat(2, 1fr);
+}
+
+.gallery-grid {
+    grid-template-columns:
+        repeat(2, 1fr);
+}
+
+.contact-grid {
+    grid-template-columns: 1fr;
+}
+
+.footer-content {
+    flex-direction: column;
+}
+
+}
+
+@media (max-width: 600px) 
+.section {
+    padding: 70px 0;
+}
+
+.hero h1 {
+    font-size: 55px;
+}
+
+.hero p {
+    font-size: 15px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.menu-grid {
+    grid-template-columns: 1fr;
+}
+
+.chef-grid {
+    grid-template-columns: 1fr;
+}
+
+.gallery-grid {
+    grid-template-columns: 1fr;
+}
+
+.gallery-grid img {
+    height: 250px;
+}
+
+.about-image img {
+    height: 350px;
+}
+
+.contact-owner {
+    padding: 35px 20px;
+}
+
+.contact-owner h3 {
+    font-size: 25px;
+}
+
+.socials {
+    flex-wrap: wrap;
+
+
+}
+
+
+}
+
+// Менюдөгү шилтемени басканда mobile меню жабылат
+document.querySelectorAll(".navbar a").forEach(function(link))
+
+```
+link.addEventListener("click", function) 
+
+    document
+        .querySelector(".navbar")
+        .classList.remove("active");
+ else {
+    headerstyleboxShadow
+}
